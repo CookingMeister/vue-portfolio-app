@@ -187,4 +187,13 @@ onUnmounted(() => {
     --bs-nav-link-padding-x: clamp(0.25rem, calc((100vw - 288px) / 8), 0.625rem);
   }
 }
+
+/* On a short screen, such as a phone held sideways, a fixed bar takes a quarter of the
+   view. There it is slimmer and scrolls away with the page. */
+@media (max-height: 30rem) {
+  .site-header {
+    position: absolute;
+    padding: 10px 0;
+  }
+}
 </style>

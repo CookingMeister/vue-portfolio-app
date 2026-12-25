@@ -58,17 +58,20 @@
 
       .contact {
         margin: 0;
-        font-size: 9.4pt;
+        font-size: 9.1pt;
         color: var(--ink-soft);
       }
 
+      /* Never break inside an address: the text layer drops the hyphen it breaks at,
+         and "shawn-meister" is then read as "shawnmeister". */
       .contact a {
         color: var(--ink-soft);
         text-decoration: none;
+        white-space: nowrap;
       }
 
       .contact .sep {
-        padding: 0 0.4em;
+        padding: 0 0.2em;
         color: var(--rule);
       }
 
@@ -148,7 +151,7 @@
       /* ---- Labelled rows (skills) ------------------------------------ */
 
       .row {
-        margin-bottom: 0.14rem;
+        margin: 0 0 0.14rem;
         padding-left: 6.4rem;
         text-indent: -6.4rem;
       }

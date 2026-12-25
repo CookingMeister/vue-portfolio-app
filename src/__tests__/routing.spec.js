@@ -41,6 +41,17 @@ describe('routing', () => {
     expect(text).toContain('Closed source')
   })
 
+  it('loads only the first portfolio screenshot right away', async () => {
+    const { wrapper } = await mountAt('/portfolio')
+    const [first, ...rest] = wrapper.findAll('.work-card__media')
+
+    expect(first.attributes('loading')).toBe('eager')
+    expect(rest.length).toBeGreaterThan(0)
+    for (const image of rest) {
+      expect(image.attributes('loading')).toBe('lazy')
+    }
+  })
+
   it('separates earlier projects into a labelled archive', async () => {
     const { wrapper } = await mountAt('/portfolio')
     const archive = wrapper.find('section[aria-labelledby="earlier-work-heading"]')

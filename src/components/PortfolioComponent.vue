@@ -6,7 +6,7 @@
       <div class="section-rule"></div>
 
       <!-- Prompts are what is seen; the plain headings are what is announced. -->
-      <template v-for="section in sections" :key="section.dir">
+      <template v-for="(section, s) in sections" :key="section.dir">
         <h2 class="prompt-heading portfolio__heading">
           <span aria-hidden="true">$ ls {{ section.dir }}/</span>
           <span class="visually-hidden">{{ section.heading }}</span>
@@ -17,7 +17,7 @@
           :class="{ 'row-cols-md-2 align-items-stretch': !section.fullWidth }"
         >
           <WorkCard
-            v-for="project in section.projects"
+            v-for="(project, i) in section.projects"
             :key="project.id"
             :status="project.status"
             :source-planned="project.sourcePlanned"
@@ -25,6 +25,7 @@
             :description="project.description"
             :image="project.image"
             :alt="project.alt"
+            :eager="s === 0 && i === 0"
             :tags="project.tags"
             :links="project.links"
           />
@@ -108,7 +109,9 @@ const earlier = projects.filter((project) => project.earlier)
 }
 
 .portfolio__note {
-  max-width: 60ch;
+  max-width: 66ch;
+  /* Avoids leaving one word alone on the last line. */
+  text-wrap: pretty;
   margin: 0.4rem 0 0;
   opacity: 0.85;
   font-size: var(--fs-sm);

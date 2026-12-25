@@ -8,7 +8,7 @@
         :alt="alt"
         width="640"
         height="360"
-        loading="lazy"
+        :loading="eager ? 'eager' : 'lazy'"
         decoding="async"
       />
 
@@ -59,6 +59,8 @@ defineProps({
   description: { type: String, required: true },
   image: { type: String, default: '' },
   alt: { type: String, default: '' },
+  /** Set on the card in view when the page opens, so its screenshot is not held back. */
+  eager: { type: Boolean, default: false },
   tags: { type: Array, default: () => [] },
   status: { type: String, default: '' },
   sourcePlanned: { type: Boolean, default: false },

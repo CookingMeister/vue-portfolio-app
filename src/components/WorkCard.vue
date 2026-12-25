@@ -143,14 +143,16 @@ defineProps({
 .work-card__closed {
   display: flex;
   flex-wrap: wrap;
-  gap: 1rem;
+  gap: 0 1rem;
+  min-height: 2.25rem;
   margin: auto 0 0;
-  padding-top: 0.5rem;
 }
 
+/* As tall as the nav links, so they are easy to tap. */
 .work-card__link {
   display: inline-flex;
   align-items: center;
+  min-height: 2.25rem;
   gap: 0.4rem;
   color: var(--c-cream);
   font-size: var(--fs-sm);

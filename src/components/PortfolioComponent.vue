@@ -6,46 +6,30 @@
       <div class="section-rule"></div>
 
       <!-- Prompts are what is seen; the plain headings are what is announced. -->
-      <h2 class="prompt-heading portfolio__heading">
-        <span aria-hidden="true">$ ls featured/</span>
-        <span class="visually-hidden">Featured work</span>
-      </h2>
-      <p class="portfolio__note">Client websites and PL/B development at Sunbelt.</p>
-      <!-- One card per row: these carry the longest descriptions, and a
-           screenshot beside the text needs the full width to stay short. -->
-      <div class="row row-cols-1 g-4 pb-5 portfolio__grid">
-        <WorkCard
-          v-for="project in featured"
-          :key="project.id"
-          :status="project.status"
-          :source-planned="project.sourcePlanned"
-          :title="project.title"
-          :description="project.description"
-          :image="project.image"
-          :alt="project.alt"
-          :tags="project.tags"
-          :links="project.links"
-        />
-      </div>
-
-      <h2 class="prompt-heading portfolio__heading">
-        <span aria-hidden="true">$ ls open-source/</span>
-        <span class="visually-hidden">Open source &amp; personal projects</span>
-      </h2>
-      <div class="row row-cols-1 row-cols-md-2 align-items-stretch g-4 pb-5 portfolio__grid">
-        <WorkCard
-          v-for="project in personal"
-          :key="project.id"
-          :status="project.status"
-          :source-planned="project.sourcePlanned"
-          :title="project.title"
-          :description="project.description"
-          :image="project.image"
-          :alt="project.alt"
-          :tags="project.tags"
-          :links="project.links"
-        />
-      </div>
+      <template v-for="section in sections" :key="section.dir">
+        <h2 class="prompt-heading portfolio__heading">
+          <span aria-hidden="true">$ ls {{ section.dir }}/</span>
+          <span class="visually-hidden">{{ section.heading }}</span>
+        </h2>
+        <p class="portfolio__note">{{ section.note }}</p>
+        <div
+          class="row row-cols-1 g-4 pb-5 portfolio__grid"
+          :class="{ 'row-cols-md-2 align-items-stretch': !section.fullWidth }"
+        >
+          <WorkCard
+            v-for="project in section.projects"
+            :key="project.id"
+            :status="project.status"
+            :source-planned="project.sourcePlanned"
+            :title="project.title"
+            :description="project.description"
+            :image="project.image"
+            :alt="project.alt"
+            :tags="project.tags"
+            :links="project.links"
+          />
+        </div>
+      </template>
 
       <section aria-labelledby="earlier-work-heading">
         <h2 id="earlier-work-heading" class="prompt-heading portfolio__heading">
@@ -87,8 +71,33 @@ import AppIcon from './AppIcon.vue'
 import WorkCard from './WorkCard.vue'
 import { linkLabels, projects } from '@/data/site.js'
 
-const featured = projects.filter((project) => project.featured)
-const personal = projects.filter((project) => !project.featured && !project.earlier)
+const sections = [
+  {
+    dir: 'featured',
+    heading: 'Featured work',
+    note:
+      'Client websites and PL/B development at Sunbelt. PL/B, the Programming Language for ' +
+      'Business, dates back to the 1970s and still runs business software.',
+    // One card per row: these carry the longest descriptions, and a screenshot
+    // beside the text needs the full width to stay short.
+    fullWidth: true,
+    projects: projects.filter((project) => project.featured)
+  },
+  {
+    dir: 'open-source',
+    heading: 'Open source & personal projects',
+    note: 'Projects with public code you can read.',
+    projects: projects.filter(
+      (project) => !project.featured && !project.inProgress && !project.earlier
+    )
+  },
+  {
+    dir: 'in-progress',
+    heading: 'In progress',
+    note: 'PL/B tools I am building that are not released yet.',
+    projects: projects.filter((project) => project.inProgress)
+  }
+]
 const earlier = projects.filter((project) => project.earlier)
 </script>
 
@@ -99,6 +108,7 @@ const earlier = projects.filter((project) => project.earlier)
 }
 
 .portfolio__note {
+  max-width: 60ch;
   margin: 0.4rem 0 0;
   opacity: 0.85;
   font-size: var(--fs-sm);
@@ -129,7 +139,7 @@ const earlier = projects.filter((project) => project.earlier)
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 0.5rem 2rem;
+  gap: 0 2rem;
   padding: 1rem 0;
   border-bottom: var(--border-hairline);
 }
@@ -151,9 +161,11 @@ const earlier = projects.filter((project) => project.earlier)
   gap: 1rem;
 }
 
+/* As tall as the nav links, so they are easy to tap. */
 .earlier__link {
   display: inline-flex;
   align-items: center;
+  min-height: 2.25rem;
   gap: 0.4rem;
   color: var(--c-cream);
   font-size: var(--fs-sm);

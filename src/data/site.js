@@ -130,15 +130,15 @@ export const projects = [
     description:
       'Three client websites, the oldest from the mid-1990s, rebuilt end to end as fast, ' +
       'responsive static sites for Polymathic Group, Parsons Professional Corporation and ' +
-      'Parsons & Cummings. I restructured, reworded and restyled each one. They run on the ' +
-      'client’s IIS 10 server and are already configured for a move to Azure Static Web Apps.',
+      'Parsons & Cummings. I restructured, reworded and restyled each one, and set ' +
+      'them up to run on both IIS 10 and Azure.',
     tags: ['HTML', 'Tailwind CSS', 'JavaScript', 'IIS 10', 'Azure'],
     image: '/img/polymathic.webp',
     alt: 'Polymathic Group home page with a navy hero and a general ledger illustration',
     featured: true,
     closedSource: true,
-    // http for now: the client's server gets its certificates shortly. Switch these
-    // to https then, and remove the hosts from PENDING_HTTPS in site.spec.js.
+    // http for now: certificates come with the planned move to Sunbelt's Azure server.
+    // Switch these to https then, and remove the hosts from PENDING_HTTPS in site.spec.js.
     links: [
       { type: 'site', label: 'polymathic.com', url: 'http://polymathic.com/' },
       { type: 'site', label: 'parsons.ca', url: 'http://parsons.ca/' },

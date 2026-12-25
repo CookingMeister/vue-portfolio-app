@@ -45,7 +45,7 @@ export const routes = [
     component: () => import('../views/ContactView.vue'),
     meta: {
       title: `Contact - ${site.name}`,
-      description: `Reach ${site.name} on LinkedIn, explore projects on GitHub, or enquire about website design and redesign through Sunbelt Computer Software.`
+      description: `Reach ${site.name} by email or on LinkedIn, explore projects on GitHub, or enquire about website design through Sunbelt Computer Software.`
     }
   },
   {

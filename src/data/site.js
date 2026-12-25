@@ -23,26 +23,42 @@ export const websiteServices = {
   url: 'https://www.sunbelt-plb.net/contact/'
 }
 
-export const socialLinks = [
-  {
-    id: 'linkedin',
-    name: 'LinkedIn',
-    action: 'Message me on LinkedIn',
-    handle: 'in/shawn-meister',
-    url: 'https://www.linkedin.com/in/shawn-meister/',
-    icon: 'linkedin',
-    blurb: 'Work history and professional inquiries.'
-  },
-  {
-    id: 'github',
-    name: 'GitHub',
-    action: 'Browse my code on GitHub',
-    handle: '@CookingMeister',
-    url: 'https://github.com/CookingMeister?tab=repositories',
-    icon: 'github',
-    blurb: 'Public projects, experiments and source code.'
-  }
-]
+const linkedin = {
+  id: 'linkedin',
+  name: 'LinkedIn',
+  action: 'Message me on LinkedIn',
+  handle: 'in/shawn-meister',
+  url: 'https://www.linkedin.com/in/shawn-meister/',
+  icon: 'linkedin',
+  blurb: 'Work history and professional inquiries.'
+}
+
+/** Forwarded by Cloudflare Email Routing. Also printed in resume/resume.html. */
+const email = {
+  id: 'email',
+  name: 'Email',
+  action: 'Send me an email',
+  handle: 'hello@fullstackchef.dev',
+  url: 'mailto:hello@fullstackchef.dev',
+  icon: 'envelope',
+  blurb: 'Questions, opportunities or feedback.'
+}
+
+const github = {
+  id: 'github',
+  name: 'GitHub',
+  action: 'Browse my code on GitHub',
+  handle: '@CookingMeister',
+  url: 'https://github.com/CookingMeister?tab=repositories',
+  icon: 'github',
+  blurb: 'Public projects, experiments and source code.'
+}
+
+/** Profiles linked from the footer of every page. */
+export const socialLinks = [linkedin, github]
+
+/** Cards on the Contact page, in order. */
+export const contactLinks = [linkedin, email, github]
 
 export const about = {
   heading: 'Shawn Meister',

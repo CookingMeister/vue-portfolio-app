@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest'
 import { mount } from '@vue/test-utils'
 import ContactSection from '../ContactSection.vue'
-import { socialLinks, websiteServices } from '@/data/site.js'
+import { contactLinks, websiteServices } from '@/data/site.js'
 
 describe('ContactSection', () => {
   it('renders the Contact heading', () => {
@@ -24,16 +24,30 @@ describe('ContactSection', () => {
     }
   })
 
+  it('offers an email link that stays in the same tab', () => {
+    const wrapper = mount(ContactSection)
+    const email = wrapper.find('a[href="mailto:hello@fullstackchef.dev"]')
+
+    expect(email.text()).toContain('hello@fullstackchef.dev')
+    expect(email.text()).not.toContain('opens in a new tab')
+    expect(email.attributes('target')).toBeUndefined()
+    expect(email.attributes('rel')).toBeUndefined()
+  })
+
   it('puts LinkedIn first and labels each card by its action', () => {
     const wrapper = mount(ContactSection)
     const actions = wrapper.findAll('.contact-card__name').map((label) => label.text())
 
-    expect(actions).toEqual(['Message me on LinkedIn', 'Browse my code on GitHub'])
+    expect(actions).toEqual([
+      'Message me on LinkedIn',
+      'Send me an email',
+      'Browse my code on GitHub'
+    ])
   })
 
-  it('renders one card per configured social link', () => {
+  it('renders one card per configured contact link', () => {
     const wrapper = mount(ContactSection)
-    expect(wrapper.findAll('a.contact-card')).toHaveLength(socialLinks.length)
+    expect(wrapper.findAll('a.contact-card')).toHaveLength(contactLinks.length)
   })
 
   it('announces the plain services heading, not the shell prompt or its comment', () => {

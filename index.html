@@ -36,7 +36,12 @@
     <link rel="apple-touch-icon" href="/img/apple-touch-icon.png" />
   </head>
   <body>
+    <!-- Cloudflare rewrites email addresses in HTML by default, which would no longer match
+         what Vue hydrates. These markers turn that off, and sit outside #app so Vue never
+         sees them. -->
+    <!--email_off-->
     <div id="app"><!--app-html--></div>
+    <!--/email_off-->
     <script type="module" src="/src/main.js"></script>
   </body>
 </html>

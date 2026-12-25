@@ -7,16 +7,18 @@
 
       <div class="contact__content">
         <p class="prose mb-4">
-          For questions about my work or new opportunities, LinkedIn is the best way to reach me.
+          For questions about my work or new opportunities, message me on LinkedIn or send me an
+          email.
         </p>
 
         <ul class="list-unstyled d-flex flex-column gap-4 mb-0">
-          <li v-for="link in socialLinks" :key="link.id">
+          <li v-for="link in contactLinks" :key="link.id">
+            <!-- An email link opens the visitor's mail app, so only web links get a new tab. -->
             <a
               class="contact-card plate"
               :href="link.url"
-              target="_blank"
-              rel="noopener noreferrer"
+              :target="isWeb(link) ? '_blank' : undefined"
+              :rel="isWeb(link) ? 'noopener noreferrer' : undefined"
             >
               <AppIcon :name="link.icon" size="2rem" class="contact-card__icon" />
               <span class="contact-card__text">
@@ -24,7 +26,7 @@
                 <span class="contact-card__handle">{{ link.handle }}</span>
                 <span class="contact-card__blurb">{{ link.blurb }}</span>
               </span>
-              <span class="visually-hidden">(opens in a new tab)</span>
+              <span v-if="isWeb(link)" class="visually-hidden">(opens in a new tab)</span>
               <AppIcon name="arrowRight" class="contact-card__arrow" />
             </a>
           </li>
@@ -52,7 +54,9 @@
 
 <script setup>
 import AppIcon from './AppIcon.vue'
-import { socialLinks, websiteServices } from '@/data/site.js'
+import { contactLinks, websiteServices } from '@/data/site.js'
+
+const isWeb = (link) => link.url.startsWith('https:')
 </script>
 
 <style scoped>

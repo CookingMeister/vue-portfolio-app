@@ -23,8 +23,13 @@
       content="Former executive chef turned full-stack developer. Legacy modernization, a regex engine in C, and a Proxmox homelab."
     />
     <meta property="og:url" content="https://fullstackchef.dev/" />
-    <meta property="og:image" content="https://fullstackchef.dev/img/profile.png" />
-    <meta property="og:image:alt" content="Shawn Meister smiling outdoors beside the water" />
+    <meta property="og:image" content="https://fullstackchef.dev/img/social-preview.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Shawn Meister, Full-Stack Developer and former executive chef, fullstackchef.dev"
+    />
     <meta name="twitter:card" content="summary_large_image" />
     <!--head-end-->
 
@@ -36,7 +41,12 @@
     <link rel="apple-touch-icon" href="/img/apple-touch-icon.png" />
   </head>
   <body>
+    <!-- Cloudflare rewrites email addresses in HTML by default, which would no longer match
+         what Vue hydrates. These markers turn that off, and sit outside #app so Vue never
+         sees them. -->
+    <!--email_off-->
     <div id="app"><!--app-html--></div>
+    <!--/email_off-->
     <script type="module" src="/src/main.js"></script>
   </body>
 </html>

@@ -15,32 +15,13 @@ import { existsSync, mkdtempSync, rmSync, statSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join, resolve, dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { findBrowser } from '../scripts/find-browser.mjs'
 
 const here = dirname(fileURLToPath(import.meta.url))
 const source = join(here, 'resume.html')
 const output = resolve(here, '..', 'public', 'resume.pdf')
 
-/** Common install locations, newest-first. CHROME_PATH overrides all of them. */
-const CANDIDATES = [
-  process.env.CHROME_PATH,
-  'C:/Program Files/Google/Chrome/Application/chrome.exe',
-  'C:/Program Files (x86)/Google/Chrome/Application/chrome.exe',
-  'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe',
-  'C:/Program Files/Microsoft/Edge/Application/msedge.exe',
-  '/usr/bin/google-chrome',
-  '/usr/bin/chromium',
-  '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'
-].filter(Boolean)
-
-const browser = CANDIDATES.find((path) => existsSync(path))
-
-if (!browser) {
-  console.error(
-    'No Chrome or Edge found. Set CHROME_PATH to a Chromium-based browser and re-run:\n' +
-      '  CHROME_PATH="/path/to/chrome" npm run resume'
-  )
-  process.exit(1)
-}
+const browser = findBrowser('npm run resume')
 
 // --user-data-dir is a throwaway: without it Chrome refuses to start headless
 // when a normal browser window is already open on the same profile.

@@ -58,17 +58,20 @@
 
       .contact {
         margin: 0;
-        font-size: 9.4pt;
+        font-size: 9.1pt;
         color: var(--ink-soft);
       }
 
+      /* Never break inside an address: the text layer drops the hyphen it breaks at,
+         and "shawn-meister" is then read as "shawnmeister". */
       .contact a {
         color: var(--ink-soft);
         text-decoration: none;
+        white-space: nowrap;
       }
 
       .contact .sep {
-        padding: 0 0.4em;
+        padding: 0 0.2em;
         color: var(--rule);
       }
 
@@ -148,7 +151,7 @@
       /* ---- Labelled rows (skills) ------------------------------------ */
 
       .row {
-        margin-bottom: 0.14rem;
+        margin: 0 0 0.14rem;
         padding-left: 6.4rem;
         text-indent: -6.4rem;
       }
@@ -178,7 +181,7 @@
       <p class="role">Full-Stack Developer</p>
       <p class="contact">
         Fredericton, NB, Canada <span class="sep">|</span>
-        <a href="mailto:ss.meister@hotmail.com">ss.meister@hotmail.com</a>
+        <a href="mailto:hello@fullstackchef.dev">hello@fullstackchef.dev</a>
         <span class="sep">|</span>
         <a href="https://fullstackchef.dev">fullstackchef.dev</a> <span class="sep">|</span>
         <a href="https://github.com/CookingMeister">github.com/CookingMeister</a>
@@ -192,10 +195,10 @@
       <h2>Summary</h2>
       <p style="margin: 0">
         Developer working on language runtime internals and on the applications built on top of
-        them. I extend the PL/B runtime in C and C++, and modernize long-running systems in PHP and
-        JavaScript - three client sites delivered end to end on IIS 10. Most recently wrote a
-        regular expression engine from scratch in C. Outside work I run a Kubernetes cluster on
-        Talos Linux delivered by GitOps.
+        them. I extend the runtime of PL/B, a business programming language, in C and C++, and
+        modernize long-running systems in PHP and JavaScript - three client sites delivered end to
+        end on IIS 10. Most recently wrote a regular expression engine from scratch in C. Outside
+        work I run a Talos Linux Kubernetes cluster with GitOps.
       </p>
     </section>
 
@@ -290,12 +293,12 @@
 
       <div class="entry">
         <div class="entry-head">
-          <span class="entry-title">OpenAI Chat App</span>
-          <span class="entry-meta">Vue 3, Vite, Express</span>
+          <span class="entry-title">Vue AI App</span>
+          <span class="entry-meta">Vue 3, Express, RAG</span>
         </div>
         <div class="entry-sub">
-          Text and image chat client for the OpenAI API; an Express backend keeps the API key
-          server-side. github.com/CookingMeister/openai-vue-app
+          Chat app for OpenAI or local models, with web search, images and answers cited from your
+          own documents. github.com/CookingMeister/openai-vue-app
         </div>
       </div>
 

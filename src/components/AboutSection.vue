@@ -218,6 +218,13 @@ import { about, site } from '@/data/site.js'
    Clipping preserves the text baseline so the adjacent cursor stays aligned.
    Phones and reduced-motion users see the complete tagline immediately. */
 @media (min-width: 768px) and (prefers-reduced-motion: no-preference) {
+  /* `clip-path` hides the untyped text but still leaves it scrollable. Centred on a
+     tablet it reached past the screen edge, so the page scrolled sideways until the
+     typing finished. */
+  .about__tagline {
+    overflow-x: clip;
+  }
+
   .about__tagline-text {
     display: inline-block;
     width: 0;

@@ -154,6 +154,12 @@ CHROME_PATH="/path/to/chrome" npm run resume
 Commit the regenerated `public/resume.pdf`. The site build copies it as-is and doesn't run
 this step.
 
+### Updating the link preview image
+
+`public/img/social-preview.png` is the picture shown when someone shares a link to the site. It is
+drawn from [`social/preview.html`](social/preview.html) the same way: edit the HTML, run
+`npm run social`, and commit the new image.
+
 ## Deployment
 
 The build output is static files, so any web server will do. What the server has to get right:
@@ -209,6 +215,10 @@ HTML revalidates — purge the cache if you want it immediate. If you want real 
 nginx logs rather than Cloudflare's, add `set_real_ip_from` for the
 [current Cloudflare ranges](https://www.cloudflare.com/ips/) plus `real_ip_header CF-Connecting-IP`.
 Use Full (strict) SSL mode so Cloudflare verifies the origin certificate.
+
+Cloudflare's Email Address Obfuscation is on by default and rewrites addresses in the HTML, which
+would break hydration on the Contact page. The `email_off` comments in `index.html` opt the site
+out, so keep them.
 
 ### Technologies Used
 

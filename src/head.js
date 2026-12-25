@@ -1,7 +1,8 @@
 import { site } from '@/data/site.js'
 
-const DEFAULT_OG_IMAGE = `${site.url}/img/profile.png`
-const DEFAULT_OG_IMAGE_ALT = 'Shawn Meister smiling outdoors beside the water'
+// Drawn from social/preview.html by `npm run social`, at the size link previews expect.
+const DEFAULT_OG_IMAGE = `${site.url}/img/social-preview.png`
+const DEFAULT_OG_IMAGE_ALT = `${site.name}, ${site.role} and former executive chef, ${site.domain}`
 
 /**
  * Resolves a route to the head tags it should carry.
@@ -34,6 +35,8 @@ export function resolveHead(route) {
       'og:description': route.meta?.ogDescription ?? description,
       'og:url': url,
       'og:image': DEFAULT_OG_IMAGE,
+      'og:image:width': '1200',
+      'og:image:height': '630',
       'og:image:alt': DEFAULT_OG_IMAGE_ALT
     },
     twitter: {

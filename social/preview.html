@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Link preview for fullstackchef.dev</title>
+    <!-- The source for public/img/social-preview.png. Edit here and run `npm run social`.
+         Colours come from the site's own tokens. -->
+    <link rel="stylesheet" href="../src/assets/styles.css" />
+    <style>
+      /* The site's font URLs only resolve through Vite, so they are declared again here. */
+      @font-face {
+        font-family: 'Preview Sans';
+        font-weight: 100 700;
+        src: url('../node_modules/@fontsource-variable/ibm-plex-sans/files/ibm-plex-sans-latin-wght-normal.woff2');
+      }
+
+      @font-face {
+        font-family: 'Preview Mono';
+        font-weight: 500;
+        src: url('../node_modules/@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-500-normal.woff2');
+      }
+
+      body {
+        position: relative;
+        width: 1200px;
+        height: 630px;
+        overflow: hidden;
+        font-family: 'Preview Sans', sans-serif;
+        background: var(--grad-brand);
+      }
+
+      .mono {
+        font-family: 'Preview Mono', monospace;
+        font-weight: 500;
+      }
+
+      .text {
+        position: absolute;
+        top: 104px;
+        left: 80px;
+      }
+
+      .prompt {
+        margin: 0;
+        font-size: 28px;
+        color: var(--c-accent);
+      }
+
+      h1 {
+        margin: 14px 0 22px;
+        font-size: 92px;
+        font-weight: 500;
+        line-height: 1.05;
+        letter-spacing: -0.01em;
+      }
+
+      .role {
+        margin: 0;
+        font-size: 36px;
+        line-height: 1.45;
+      }
+
+      .role--before {
+        color: var(--c-warm);
+      }
+
+      .stack {
+        margin: 44px 0 0;
+        font-size: 24px;
+        color: var(--c-cream);
+        opacity: 0.8;
+      }
+
+      .portrait {
+        position: absolute;
+        top: 112px;
+        right: 80px;
+        width: 320px;
+        height: 320px;
+        object-fit: cover;
+        border: 4px solid var(--c-warm);
+        border-radius: 50%;
+      }
+
+      .bar {
+        position: absolute;
+        right: 0;
+        bottom: 0;
+        left: 0;
+        display: flex;
+        height: 72px;
+        font-size: 26px;
+        line-height: 72px;
+        background: var(--c-plate);
+      }
+
+      .bar span {
+        padding: 0 28px;
+      }
+
+      .bar__brand {
+        color: var(--c-plate);
+        background: var(--c-accent);
+      }
+
+      .bar__path {
+        background: var(--c-plate-raised);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="text">
+      <p class="prompt mono">$ whoami</p>
+      <h1>Shawn Meister</h1>
+      <p class="role mono">Full-Stack Developer</p>
+      <p class="role role--before mono">Former Executive Chef</p>
+      <p class="stack mono">C / PL/B / PHP / JavaScript</p>
+    </div>
+    <img class="portrait" src="../public/img/profile.webp" alt="" />
+    <div class="bar mono">
+      <span class="bar__brand">fullstackchef.dev</span>
+      <span class="bar__path">~/fredericton-nb</span>
+    </div>
+  </body>
+</html>

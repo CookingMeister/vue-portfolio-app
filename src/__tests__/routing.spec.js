@@ -53,11 +53,25 @@ describe('routing', () => {
     expect(archive.find('.work-card').exists()).toBe(false)
   })
 
+  it('lists every project once, with unreleased tools after the public work', async () => {
+    const { wrapper } = await mountAt('/portfolio')
+    const titles = wrapper.findAll('h3').map((h3) => h3.text())
+
+    expect(titles).toHaveLength(projects.length)
+    expect(new Set(titles).size).toBe(projects.length)
+    expect(titles.indexOf('PL/B IDE Help Bot')).toBeGreaterThan(titles.indexOf('Vue AI App'))
+  })
+
   it('announces plain portfolio headings, not the decorative shell prompts', async () => {
     const { wrapper } = await mountAt('/portfolio')
     const headings = wrapper.findAll('h2').map((h2) => h2.find('.visually-hidden').text())
 
-    expect(headings).toEqual(['Featured work', 'Open source & personal projects', 'Earlier work'])
+    expect(headings).toEqual([
+      'Featured work',
+      'Open source & personal projects',
+      'In progress',
+      'Earlier work'
+    ])
   })
 
   it('renders the resume and contact views', async () => {

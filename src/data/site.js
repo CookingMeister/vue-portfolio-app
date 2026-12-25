@@ -23,43 +23,59 @@ export const websiteServices = {
   url: 'https://www.sunbelt-plb.net/contact/'
 }
 
-export const socialLinks = [
-  {
-    id: 'linkedin',
-    name: 'LinkedIn',
-    action: 'Message me on LinkedIn',
-    handle: 'in/shawn-meister',
-    url: 'https://www.linkedin.com/in/shawn-meister/',
-    icon: 'linkedin',
-    blurb: 'Work history and professional inquiries.'
-  },
-  {
-    id: 'github',
-    name: 'GitHub',
-    action: 'Browse my code on GitHub',
-    handle: '@CookingMeister',
-    url: 'https://github.com/CookingMeister?tab=repositories',
-    icon: 'github',
-    blurb: 'Public projects, experiments and source code.'
-  }
-]
+const linkedin = {
+  id: 'linkedin',
+  name: 'LinkedIn',
+  action: 'Message me on LinkedIn',
+  handle: 'in/shawn-meister',
+  url: 'https://www.linkedin.com/in/shawn-meister/',
+  icon: 'linkedin',
+  blurb: 'Work history and professional inquiries.'
+}
+
+/** Forwarded by Cloudflare Email Routing. Also printed in resume/resume.html. */
+const email = {
+  id: 'email',
+  name: 'Email',
+  action: 'Send me an email',
+  handle: 'hello@fullstackchef.dev',
+  url: 'mailto:hello@fullstackchef.dev',
+  icon: 'envelope',
+  blurb: 'Opens your mail app and copies the address.'
+}
+
+const github = {
+  id: 'github',
+  name: 'GitHub',
+  action: 'Browse my code on GitHub',
+  handle: '@CookingMeister',
+  url: 'https://github.com/CookingMeister?tab=repositories',
+  icon: 'github',
+  blurb: 'Public projects, experiments and source code.'
+}
+
+/** Profiles linked from the footer of every page. */
+export const socialLinks = [linkedin, github]
+
+/** Cards on the Contact page, in order. */
+export const contactLinks = [linkedin, email, github]
 
 export const about = {
   heading: 'Shawn Meister',
   subheading: 'Full-Stack Developer / Former Executive Chef / Homelab Tinkerer',
   // What I do today, said before the backstory so a skim gets it.
-  lede: 'At Sunbelt Computer Software I modernize long-running websites and build PL/B tools, down to the runtime in C.',
+  lede: 'At Sunbelt Computer Software I modernize long-running websites and build tools in PL/B, a business programming language, down to its runtime in C.',
   paragraphs: [
     'I came to this career sideways. Before writing software I ran kitchens as an executive chef, and the habits came with me: work clean, respect the timing, and never send out something you would not happily eat yourself. That is where the name fullstackchef.dev comes from.',
 
-    'Day to day that means PHP, JavaScript, C, C++, and PL/B. I also handle website design and redesign as a secondary offering at Sunbelt.',
+    'Day to day that means PHP, JavaScript, C, C++, and PL/B. I also handle website design and redesign at Sunbelt.',
 
     'Off the clock I run Proxmox VE, TrueNAS CE, OPNsense, and a Talos Linux Kubernetes cluster managed by GitOps. When I am not in a terminal I am outdoors somewhere in the Saint John River valley.'
   ],
   // Shown as kitchen order tickets; `station` is the line it was cooked on.
   highlights: [
     { value: '13 years', label: 'running professional kitchens', station: 'kitchen' },
-    { value: '4 sites', label: 'rebuilt from the 1990s: 3 client, 1 Sunbelt', station: 'web' },
+    { value: '4 sites', label: 'rebuilt, the oldest from the 1990s', station: 'web' },
     { value: '15 methods', label: 'in a regex engine built in C', station: 'runtime' },
     { value: '3 nodes', label: 'in a Talos k8s cluster', station: 'homelab' }
   ],
@@ -76,16 +92,17 @@ export const linkLabels = { github: 'Source', demo: 'Live demo', site: 'Live sit
  * `links: []` marks closed-source work unless `sourcePlanned` flags an upcoming sample.
  * `status` labels work in progress without implying it has shipped.
  * A link's optional `label` replaces the default text for its type.
- * `earlier: true` moves a project to the compact "Earlier work" list.
+ * `featured`, `inProgress` and `earlier` pick the Portfolio section; with none of them a
+ * project is listed as open source.
  */
 export const projects = [
   {
     id: 'sunbelt-website',
     title: 'Sunbelt Computer Software Website',
     description:
-      'A redesign of the early-1990s website for Sunbelt Computer Software, the PL/B language development ' +
-      'and support company, covering its products, blog and support pages. I also maintain ' +
-      'the PHP forum, which I migrated from PHP 5.4 to PHP 8.',
+      'Redesigned the mid-1990s website of the company that develops PL/B, covering its ' +
+      'products, blog and support pages. I also moved its PHP forum from PHP 5.4, unsupported ' +
+      'since 2015, to PHP 8, and still maintain it.',
     tags: ['Web Design', 'Redesign', 'PHP 8', 'PL/B'],
     image: '/img/sunbelt.webp',
     alt: 'Sunbelt Computer Software home page with a blue header and sun logo',
@@ -97,11 +114,11 @@ export const projects = [
     id: 'plb-regex-engine',
     title: 'PL/B Regex Engine',
     description:
-      'A regular expression engine written from scratch in C for the PL/B language runtime, ' +
-      'exposed to PL/B programs as a REGEX object. Its fifteen methods cover compiling, ' +
-      'testing, matching, searching, counting, replacing and splitting. It supports capture groups, backreferences, lazy quantifiers, POSIX ' +
-      'classes and multiline matching, with a bounded backtracking stack so a runaway ' +
-      'pattern raises an error and never hangs the runtime.',
+      'A regular expression engine written from scratch in C for the PL/B runtime: a lighter ' +
+      'alternative to PCRE2, for an environment PCRE2 could not serve. PL/B programs use it ' +
+      'through a REGEX object with fifteen methods. It supports capture groups, ' +
+      'backreferences, lazy quantifiers, POSIX classes and multiline matching, and a bounded ' +
+      'backtracking stack means a runaway pattern raises an error and never hangs the program.',
     tags: ['C', 'C++', 'PL/B', 'Parsing', 'Backtracking'],
     featured: true,
     closedSource: true,
@@ -111,10 +128,10 @@ export const projects = [
     id: 'legacy-modernization',
     title: 'Legacy Site Modernization',
     description:
-      'Three client websites dating back to 1992, rebuilt from the ground up: restructured, ' +
-      'reworded and restyled as fast, responsive static sites for Polymathic Group, Parsons ' +
-      'Professional Corporation and Parsons & Cummings. They run on an IIS 10 server at the ' +
-      'client, and each also carries matching configuration for Azure Static Web Apps.',
+      'Three client websites, the oldest from the mid-1990s, rebuilt end to end as fast, ' +
+      'responsive static sites for Polymathic Group, Parsons Professional Corporation and ' +
+      'Parsons & Cummings. I restructured, reworded and restyled each one. They run on the ' +
+      'client’s IIS 10 server and are already configured for a move to Azure Static Web Apps.',
     tags: ['HTML', 'Tailwind CSS', 'JavaScript', 'IIS 10', 'Azure'],
     image: '/img/polymathic.webp',
     alt: 'Polymathic Group home page with a navy hero and a general ledger illustration',
@@ -136,7 +153,7 @@ export const projects = [
       'Built in PL/B with SQLite for storage and currently being tested by colleagues.',
     tags: ['PL/B', 'SQLite'],
     status: 'v0.2 pre-release',
-    featured: true,
+    inProgress: true,
     closedSource: true,
     links: []
   },
@@ -150,7 +167,7 @@ export const projects = [
       'Planned for release in the PL/B samples repository.',
     tags: ['PL/B', 'ChromaDB', 'Ollama', 'Gemma 4', 'embedding-gemma-2', 'RAG'],
     status: 'Internal demo',
-    featured: true,
+    inProgress: true,
     sourcePlanned: true,
     links: []
   },
@@ -158,9 +175,10 @@ export const projects = [
     id: 'homelab-omni-proxmox',
     title: 'Talos Kubernetes Homelab',
     description:
-      'A three-node Talos Linux Kubernetes cluster on Proxmox VE, with machines managed by ' +
-      'Sidero Omni and cluster state delivered from Git by Flux CD. Cilium handles networking ' +
-      'and load balancing, SOPS and age encrypt secrets, and Renovate keeps versions current.',
+      'A three-node Talos Linux Kubernetes cluster on Proxmox VE that keeps running if a node ' +
+      'fails. Every change is a Git commit, applied by Flux CD and never by hand, and Sidero ' +
+      'Omni manages the machines. Cilium handles networking and load balancing, SOPS and age ' +
+      'encrypt secrets, and Renovate keeps versions current.',
     tags: ['Kubernetes', 'Talos Linux', 'Flux CD', 'Cilium', 'Proxmox VE'],
     image: '/img/omni.webp',
     alt: 'Sidero Omni dashboard showing one healthy cluster and three running Talos machines',
@@ -168,23 +186,23 @@ export const projects = [
   },
   {
     id: 'openai-vue-app',
-    title: 'OpenAI Chat App',
+    title: 'Vue AI App',
     description:
-      'Text and image chat client for the OpenAI API with document-based ' +
-      'retrieval-augmented generation (RAG). Document chunks and embeddings are stored ' +
-      'in the browser using IndexedDB, ranked by cosine similarity, and retrieved as ' +
-      'context for answers with source citations. A Vue 3 front end talks to an Express ' +
-      'backend that keeps the API key server-side and handles image uploads.',
-    tags: ['Vue 3', 'Vite', 'Express', 'OpenAI API', 'IndexedDB', 'RAG'],
-    image: '/img/openai-chat.webp',
-    alt: 'Dark-themed chat interface showing a conversation about C++ with a model selector and message box',
-    // No demo: the app needs an OpenAI API key, so there is nothing to host publicly.
+      'A chat app you run yourself, for OpenAI models or local ones on Ollama or Strata. It ' +
+      'searches the web, reads and creates images, and answers from your own documents with ' +
+      'the sources cited (RAG). Chats and the document index stay in the browser, and an ' +
+      'Express server keeps the API keys out of it.',
+    tags: ['Vue 3', 'Vite', 'Express', 'OpenAI API', 'Ollama', 'IndexedDB', 'RAG'],
+    image: '/img/vue-ai-app.webp',
+    alt: 'Dark-themed chat app with a list of saved chats and an answer containing Python code',
+    // No demo: it runs on the owner's API key or model server, so there is nothing to host publicly.
     links: [{ type: 'github', url: 'https://github.com/CookingMeister/openai-vue-app' }]
   },
   {
     id: 'music-festival-hub',
     title: 'Music Festival Wear',
-    description: 'MERN stack e-commerce application with a product catalogue and cart.',
+    description:
+      'MERN stack e-commerce application with a product catalogue and cart. I led the team of three.',
     tags: ['MongoDB', 'Express', 'React', 'Node'],
     image: '/img/festival.webp',
     alt: 'E-commerce landing page with logo and best-sellers carousel',
@@ -196,7 +214,7 @@ export const projects = [
   {
     id: 'simplyfit',
     title: 'SimplyFit App',
-    description: 'MVC fitness tracker with a REST API for creating and updating workouts.',
+    description: 'MVC fitness tracker with a REST API for workouts. I led the team of four.',
     tags: ['Node', 'Express', 'MVC', 'REST'],
     earlier: true,
     // No demo: Heroku retired its free dynos.
@@ -206,7 +224,7 @@ export const projects = [
     id: 'tech-blog',
     title: 'Tech Blog',
     description: '90s-themed MVC blog with authentication, posts, and threaded comments.',
-    tags: ['Sequelize', 'MySQL', 'Express', 'Handlebars'],
+    tags: ['Sequelize', 'MySQL', 'Express', 'EJS'],
     earlier: true,
     // No demo: Heroku retired its free dynos.
     links: [{ type: 'github', url: 'https://github.com/CookingMeister/tech-blog-sequelize' }]
@@ -214,7 +232,7 @@ export const projects = [
   {
     id: 'christmas-movie-generator',
     title: 'Christmas Movie Generator',
-    description: 'Interactive movie picker built on a third-party film API.',
+    description: 'Movie picker using a film API. I coded and fixed bugs on a team of four.',
     tags: ['JavaScript', 'REST API', 'CSS'],
     earlier: true,
     links: [{ type: 'github', url: 'https://github.com/CookingMeister/christmas-movie-generator' }]
@@ -373,7 +391,10 @@ export const career = [
     when: '2015-04 → 2023-09',
     title: 'Executive Chef',
     place: 'The Palate Restaurant · Fredericton, NB',
-    kind: 'kitchen'
+    kind: 'kitchen',
+    accomplishments: [
+      'Grew revenue to $1.1 million and kept staff turnover low in critical positions.'
+    ]
   },
   {
     when: '2002',

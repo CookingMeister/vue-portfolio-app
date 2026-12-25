@@ -85,13 +85,13 @@ describe('WorkCard', () => {
       props: { ...base, links: [{ type: 'github', url: 'https://github.com/x/y' }] }
     })
     expect(linked.text()).not.toContain('Closed source')
-    expect(linked.findAll('svg')).toHaveLength(2) // banner glyph + the source link icon
+    expect(linked.findAll('svg')).toHaveLength(1) // only the source link icon
 
     const closed = mount(WorkCard, { props: { ...base, links: [] } })
     expect(closed.text()).toContain('Closed source')
   })
 
-  it('falls back to a placeholder when a project has no image', () => {
+  it('shows a screenshot only when a project has one', () => {
     const withImage = mount(WorkCard, { props: { ...base, image: '/img/x.png', alt: 'X' } })
     expect(withImage.find('img').attributes('src')).toBe('/img/x.png')
     expect(withImage.find('img').attributes('alt')).toBe('X')

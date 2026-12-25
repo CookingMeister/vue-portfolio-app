@@ -19,18 +19,25 @@
               :href="link.url"
               :target="isWeb(link) ? '_blank' : undefined"
               :rel="isWeb(link) ? 'noopener noreferrer' : undefined"
+              @click="copyAddress(link)"
             >
               <AppIcon :name="link.icon" size="2rem" class="contact-card__icon" />
               <span class="contact-card__text">
                 <span class="contact-card__name">{{ link.action }}</span>
                 <span class="contact-card__handle">{{ link.handle }}</span>
-                <span class="contact-card__blurb">{{ link.blurb }}</span>
+                <span v-if="copied && !isWeb(link)" class="contact-card__copied">
+                  Address copied to your clipboard.
+                </span>
+                <span v-else class="contact-card__blurb">{{ link.blurb }}</span>
               </span>
               <span v-if="isWeb(link)" class="visually-hidden">(opens in a new tab)</span>
               <AppIcon name="arrowRight" class="contact-card__arrow" />
             </a>
           </li>
         </ul>
+        <p class="visually-hidden" role="status">
+          {{ copied ? 'Email address copied to your clipboard.' : '' }}
+        </p>
 
         <div class="contact__services">
           <h2 class="prompt-heading">
@@ -53,10 +60,28 @@
 </template>
 
 <script setup>
+import { ref } from 'vue'
 import AppIcon from './AppIcon.vue'
 import { contactLinks, websiteServices } from '@/data/site.js'
 
 const isWeb = (link) => link.url.startsWith('https:')
+
+const copied = ref(false)
+
+/**
+ * An email link does nothing visible for a visitor with no mail app set up, so a
+ * click copies the address as well. The link still opens the mail app as usual.
+ */
+async function copyAddress(link) {
+  if (isWeb(link)) return
+
+  try {
+    await navigator.clipboard.writeText(link.handle)
+    copied.value = true
+  } catch {
+    // Clipboard blocked or missing: the address is on the card to copy by hand.
+  }
+}
 </script>
 
 <style scoped>
@@ -115,9 +140,17 @@ const isWeb = (link) => link.url.startsWith('https:')
   overflow-wrap: anywhere;
 }
 
-.contact-card__blurb {
+.contact-card__blurb,
+.contact-card__copied {
   font-size: var(--fs-sm);
+}
+
+.contact-card__blurb {
   opacity: 0.85;
+}
+
+.contact-card__copied {
+  color: var(--c-warm);
 }
 
 .contact-card__icon,

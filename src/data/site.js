@@ -41,7 +41,7 @@ const email = {
   handle: 'hello@fullstackchef.dev',
   url: 'mailto:hello@fullstackchef.dev',
   icon: 'envelope',
-  blurb: 'Questions, opportunities or feedback.'
+  blurb: 'Opens your mail app and copies the address.'
 }
 
 const github = {

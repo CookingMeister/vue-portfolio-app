@@ -184,7 +184,8 @@ export const projects = [
   {
     id: 'music-festival-hub',
     title: 'Music Festival Wear',
-    description: 'MERN stack e-commerce application with a product catalogue and cart.',
+    description:
+      'MERN stack e-commerce application with a product catalogue and cart, built in a team of three.',
     tags: ['MongoDB', 'Express', 'React', 'Node'],
     image: '/img/festival.webp',
     alt: 'E-commerce landing page with logo and best-sellers carousel',
@@ -196,7 +197,7 @@ export const projects = [
   {
     id: 'simplyfit',
     title: 'SimplyFit App',
-    description: 'MVC fitness tracker with a REST API for creating and updating workouts.',
+    description: 'MVC fitness tracker with a REST API for workouts, built in a team of four.',
     tags: ['Node', 'Express', 'MVC', 'REST'],
     earlier: true,
     // No demo: Heroku retired its free dynos.
@@ -206,7 +207,7 @@ export const projects = [
     id: 'tech-blog',
     title: 'Tech Blog',
     description: '90s-themed MVC blog with authentication, posts, and threaded comments.',
-    tags: ['Sequelize', 'MySQL', 'Express', 'Handlebars'],
+    tags: ['Sequelize', 'MySQL', 'Express', 'EJS'],
     earlier: true,
     // No demo: Heroku retired its free dynos.
     links: [{ type: 'github', url: 'https://github.com/CookingMeister/tech-blog-sequelize' }]
@@ -214,7 +215,7 @@ export const projects = [
   {
     id: 'christmas-movie-generator',
     title: 'Christmas Movie Generator',
-    description: 'Interactive movie picker built on a third-party film API.',
+    description: 'Interactive movie picker using a third-party film API, built in a team of four.',
     tags: ['JavaScript', 'REST API', 'CSS'],
     earlier: true,
     links: [{ type: 'github', url: 'https://github.com/CookingMeister/christmas-movie-generator' }]

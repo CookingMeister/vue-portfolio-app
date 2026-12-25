@@ -71,6 +71,13 @@ describe('site data', () => {
     expect(sample.status).toBe('Internal demo')
   })
 
+  // Each repository's README names the co-authors.
+  it('says which projects were built by a team', () => {
+    for (const id of ['music-festival-hub', 'simplyfit', 'christmas-movie-generator']) {
+      expect(projects.find((project) => project.id === id).description, id).toContain('team of')
+    }
+  })
+
   it('only uses link types the card knows how to render', () => {
     for (const project of projects) {
       for (const link of project.links) {

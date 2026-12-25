@@ -59,7 +59,7 @@ export const about = {
   // Shown as kitchen order tickets; `station` is the line it was cooked on.
   highlights: [
     { value: '13 years', label: 'running professional kitchens', station: 'kitchen' },
-    { value: '4 sites', label: 'rebuilt from the 1990s: 3 client, 1 Sunbelt', station: 'web' },
+    { value: '4 sites', label: 'rebuilt, the oldest from the 1990s', station: 'web' },
     { value: '15 methods', label: 'in a regex engine built in C', station: 'runtime' },
     { value: '3 nodes', label: 'in a Talos k8s cluster', station: 'homelab' }
   ],
@@ -83,7 +83,7 @@ export const projects = [
     id: 'sunbelt-website',
     title: 'Sunbelt Computer Software Website',
     description:
-      'A redesign of the early-1990s website for Sunbelt Computer Software, the PL/B language development ' +
+      'A redesign of the mid-1990s website for Sunbelt Computer Software, the PL/B language development ' +
       'and support company, covering its products, blog and support pages. I also maintain ' +
       'the PHP forum, which I migrated from PHP 5.4 to PHP 8.',
     tags: ['Web Design', 'Redesign', 'PHP 8', 'PL/B'],
@@ -111,7 +111,7 @@ export const projects = [
     id: 'legacy-modernization',
     title: 'Legacy Site Modernization',
     description:
-      'Three client websites dating back to 1992, rebuilt from the ground up: restructured, ' +
+      'Three client websites, the oldest from the mid-1990s, rebuilt from the ground up: restructured, ' +
       'reworded and restyled as fast, responsive static sites for Polymathic Group, Parsons ' +
       'Professional Corporation and Parsons & Cummings. They run on an IIS 10 server at the ' +
       'client, and each also carries matching configuration for Azure Static Web Apps.',
@@ -185,7 +185,7 @@ export const projects = [
     id: 'music-festival-hub',
     title: 'Music Festival Wear',
     description:
-      'MERN stack e-commerce application with a product catalogue and cart, built in a team of three.',
+      'MERN stack e-commerce application with a product catalogue and cart. I led the team of three.',
     tags: ['MongoDB', 'Express', 'React', 'Node'],
     image: '/img/festival.webp',
     alt: 'E-commerce landing page with logo and best-sellers carousel',
@@ -197,7 +197,7 @@ export const projects = [
   {
     id: 'simplyfit',
     title: 'SimplyFit App',
-    description: 'MVC fitness tracker with a REST API for workouts, built in a team of four.',
+    description: 'MVC fitness tracker with a REST API for workouts. I led the team of four.',
     tags: ['Node', 'Express', 'MVC', 'REST'],
     earlier: true,
     // No demo: Heroku retired its free dynos.
@@ -215,7 +215,7 @@ export const projects = [
   {
     id: 'christmas-movie-generator',
     title: 'Christmas Movie Generator',
-    description: 'Interactive movie picker using a third-party film API, built in a team of four.',
+    description: 'Movie picker using a film API. I coded and fixed bugs on a team of four.',
     tags: ['JavaScript', 'REST API', 'CSS'],
     earlier: true,
     links: [{ type: 'github', url: 'https://github.com/CookingMeister/christmas-movie-generator' }]

@@ -18,7 +18,8 @@
     "test:unit": "vitest",
     "lint": "eslint . --fix",
     "format": "prettier --write src/ resume/ index.html",
-    "resume": "node resume/build-resume.mjs"
+    "resume": "node resume/build-resume.mjs",
+    "social": "node scripts/build-social-preview.mjs"
   },
   "dependencies": {
     "@fontsource-variable/ibm-plex-sans": "^6.0.0",

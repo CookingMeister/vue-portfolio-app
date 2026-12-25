@@ -154,6 +154,12 @@ CHROME_PATH="/path/to/chrome" npm run resume
 Commit the regenerated `public/resume.pdf`. The site build copies it as-is and doesn't run
 this step.
 
+### Updating the link preview image
+
+`public/img/social-preview.png` is the picture shown when someone shares a link to the site. It is
+drawn from [`social/preview.html`](social/preview.html) the same way: edit the HTML, run
+`npm run social`, and commit the new image.
+
 ## Deployment
 
 The build output is static files, so any web server will do. What the server has to get right:

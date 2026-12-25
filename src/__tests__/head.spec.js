@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs'
 import { describe, it, expect, beforeEach } from 'vitest'
 import { createMemoryHistory } from 'vue-router'
 import { applyHead, renderHeadTags, resolveHead } from '../head.js'
@@ -108,6 +109,15 @@ describe('head', () => {
     expect(tags).not.toContain('content="A "quoted"')
     expect(tags).toContain('&quot;')
     expect(tags).toContain('&lt;title&gt;')
+  })
+
+  it('previews every link with an image that exists at the size it claims', async () => {
+    const { og } = await headFor('/')
+    const file = readFileSync(`public${new URL(og['og:image']).pathname}`)
+
+    // A PNG stores its width and height at bytes 16 and 20.
+    expect(String(file.readUInt32BE(16))).toBe(og['og:image:width'])
+    expect(String(file.readUInt32BE(20))).toBe(og['og:image:height'])
   })
 
   it('renders the tags the prerenderer injects', async () => {

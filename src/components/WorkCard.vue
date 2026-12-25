@@ -1,7 +1,6 @@
 <template>
   <article class="col work-card-column">
     <div class="work-card plate h-100" :class="{ 'work-card--media': image }">
-      <!-- A screenshot when there is one, otherwise a slim banner. -->
       <img
         v-if="image"
         class="work-card__media"
@@ -12,38 +11,40 @@
         loading="lazy"
         decoding="async"
       />
-      <!-- The lock tracks closed-source status, not a missing screenshot. -->
-      <div v-else class="work-card__banner" aria-hidden="true">
-        <AppIcon :name="links.length || sourcePlanned ? 'journalCode' : 'lock'" size="1.25rem" />
-      </div>
 
       <div class="work-card__body">
-        <h3 class="work-card__title h5">{{ title }}</h3>
-        <p v-if="status" class="chip work-card__status">{{ status }}</p>
+        <div class="work-card__head">
+          <h3 class="work-card__title h5">{{ title }}</h3>
+          <p v-if="status" class="chip work-card__status">{{ status }}</p>
+        </div>
+
         <p class="work-card__desc">{{ description }}</p>
 
-        <ul v-if="tags?.length" class="work-card__tags list-unstyled">
-          <li v-for="tag in tags" :key="tag" class="chip">{{ tag }}</li>
-        </ul>
+        <div class="work-card__meta">
+          <ul v-if="tags?.length" class="work-card__tags list-unstyled">
+            <li v-for="tag in tags" :key="tag" class="chip">{{ tag }}</li>
+          </ul>
 
-        <div v-if="links.length" class="work-card__links">
-          <a
-            v-for="link in links"
-            :key="link.url"
-            class="work-card__link"
-            :href="link.url"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <AppIcon :name="link.type === 'github' ? 'github' : 'external'" />
-            <span>{{ link.label ?? linkLabels[link.type] }}</span>
-            <span class="visually-hidden">for {{ title }} (opens in a new tab)</span>
-          </a>
+          <div v-if="links.length" class="work-card__links">
+            <a
+              v-for="link in links"
+              :key="link.url"
+              class="work-card__link"
+              :href="link.url"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <AppIcon :name="link.type === 'github' ? 'github' : 'external'" />
+              <span>{{ link.label ?? linkLabels[link.type] }}</span>
+              <span class="visually-hidden">for {{ title }} (opens in a new tab)</span>
+            </a>
+          </div>
+          <!-- The lock tracks closed-source status, not a missing screenshot. -->
+          <p v-else class="work-card__closed">
+            <AppIcon :name="sourcePlanned ? 'journalCode' : 'lock'" />
+            <span>{{ sourcePlanned ? 'Sample source planned' : 'Closed source' }}</span>
+          </p>
         </div>
-        <p v-else class="work-card__closed">
-          <AppIcon :name="sourcePlanned ? 'journalCode' : 'lock'" />
-          <span>{{ sourcePlanned ? 'Sample source planned' : 'Closed source' }}</span>
-        </p>
       </div>
     </div>
   </article>
@@ -67,8 +68,11 @@ defineProps({
 </script>
 
 <style scoped>
-/* The available column width, not the viewport, determines the media layout. */
+/* The available column width, not the viewport, determines the layout: stacked, then
+   a screenshot beside the text, then three columns on a full-width card. */
 .work-card-column {
+  --media-width: 20rem;
+  --column-gap: 2.5rem;
   container-type: inline-size;
 }
 
@@ -86,33 +90,8 @@ defineProps({
   height: auto;
   aspect-ratio: 16 / 9;
   object-fit: cover;
-  object-position: top center;
-}
-
-/* Only wide cards have room for a screenshot beside the description. */
-@container (min-width: 36rem) {
-  .work-card--media {
-    flex-direction: row;
-  }
-
-  .work-card__media {
-    flex: 0 0 38%;
-    max-width: 15rem;
-    align-self: stretch;
-    aspect-ratio: auto;
-  }
-}
-
-/* Slim banner for imageless cards: keeps the rhythm without a tall empty plate. */
-.work-card__banner {
-  display: grid;
-  place-items: center;
-  min-height: 3.25rem;
-  /* Recessed rather than the ground gradient, which would read as a hole
-     punched through the card. */
-  background: var(--surface-sunken);
-  color: var(--c-cream);
-  opacity: 0.85;
+  /* Any crop comes off the right and bottom, so logos and headlines stay whole. */
+  object-position: top left;
 }
 
 .work-card__body {
@@ -122,6 +101,18 @@ defineProps({
   flex-direction: column;
   gap: 0.6rem;
   padding: 1.1rem 1.25rem 1.25rem;
+}
+
+.work-card__head,
+.work-card__meta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+/* Takes the spare height, so link rows align across a row of cards. */
+.work-card__meta {
+  flex: 1;
 }
 
 .work-card__title {
@@ -134,7 +125,9 @@ defineProps({
   margin: 0;
 }
 
+/* Capped at a comfortable reading length, about 70 characters a line. */
 .work-card__desc {
+  max-width: 60ch;
   margin: 0;
   font-size: var(--fs-sm);
 }
@@ -146,7 +139,6 @@ defineProps({
   margin: 0;
 }
 
-/* Pushed to the bottom so link rows align across a row of cards. */
 .work-card__links,
 .work-card__closed {
   display: flex;
@@ -173,8 +165,50 @@ defineProps({
 }
 
 .work-card__closed {
+  gap: 0.4rem;
   align-items: center;
   font-size: var(--fs-sm);
   opacity: 0.75;
+}
+
+/* Only wide cards have room for a screenshot beside the description. The ratio sets
+   the least height, so a tall screenshot is cropped and never stretches its card. */
+@container (min-width: 48rem) {
+  .work-card--media {
+    flex-direction: row;
+  }
+
+  .work-card__media {
+    flex: 0 0 var(--media-width);
+    width: var(--media-width);
+    align-self: stretch;
+    aspect-ratio: 16 / 10;
+  }
+}
+
+/* Full-width cards: tags and links move into a column of their own. Without a
+   screenshot the title takes its place, so descriptions line up down the page. */
+@container (min-width: 66rem) {
+  .work-card__body {
+    display: grid;
+    grid-template-columns: calc(var(--media-width) - var(--column-gap)) 32rem 1fr;
+    column-gap: var(--column-gap);
+    align-content: start;
+  }
+
+  .work-card--media .work-card__body {
+    grid-template-columns: 32rem 1fr;
+    grid-template-rows: auto 1fr;
+  }
+
+  .work-card--media .work-card__meta {
+    grid-row: 1 / span 2;
+    grid-column: 2;
+  }
+
+  .work-card__links,
+  .work-card__closed {
+    margin-top: 0;
+  }
 }
 </style>

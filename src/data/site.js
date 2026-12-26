@@ -64,7 +64,7 @@ export const about = {
   heading: 'Shawn Meister',
   subheading: 'Full-Stack Developer / Former Executive Chef / Homelab Tinkerer',
   // What I do today, said before the backstory so a skim gets it.
-  lede: 'At Sunbelt Computer Software I head up AI integration and samples for the PL/B products. I also work on the PL/B runtime in C and modernize long-running websites.',
+  lede: 'I lead AI integration for the PL/B products at Sunbelt Computer Software, building tools and samples that show PL/B developers how to add AI to their applications. I also work on the PL/B runtime in C and modernize long-running websites.',
   paragraphs: [
     'I came to this career sideways. Before writing software I ran kitchens as an executive chef, and the habits came with me: work clean, respect the timing, and never send out something you would not happily eat yourself. That is where the name fullstackchef.dev comes from.',
 
@@ -123,6 +123,21 @@ export const projects = [
     featured: true,
     closedSource: true,
     links: []
+  },
+  {
+    // The samples whose headers carry the initials SM. Others in the folder are a colleague's.
+    id: 'plb-ai-samples',
+    title: 'PL/B AI Samples',
+    description:
+      'Five samples, published by Sunbelt, that show PL/B developers how to add AI to their ' +
+      'own applications. They include voice chat with ChatGPT and Gemini, a tool that turns ' +
+      'help pages into embeddings, and a full chat app that streams its answers, creates ' +
+      'images and answers from your own documents (RAG).',
+    tags: ['PL/B', 'JavaScript', 'OpenAI API', 'Gemini API', 'RAG', 'Speech recognition'],
+    featured: true,
+    links: [
+      { type: 'github', url: 'https://github.com/KcsDev1982/sunbelt-plb-samples/tree/main/ai' }
+    ]
   },
   {
     id: 'legacy-modernization',
@@ -378,7 +393,7 @@ export const career = [
     place: 'Sunbelt Computer Software · Remote',
     kind: 'software',
     accomplishments: [
-      'Head up AI integration and samples for the PL/B products.',
+      'Lead AI integration for the PL/B products, with five samples published on GitHub.',
       'Built a regular expression engine from scratch in C for the PL/B language runtime.',
       'Migrated Sunbelt’s forum from PHP 5.4 to PHP 8.'
     ]

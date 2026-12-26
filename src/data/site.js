@@ -130,10 +130,10 @@ export const projects = [
     title: 'PL/B AI Chatbot',
     description:
       'A published sample that shows PL/B developers how to add AI to their own applications. ' +
-      'Type or speak a question, and the program sends it to ChatGPT through the OpenAI ' +
+      'Type a question, and the program sends it to ChatGPT through the OpenAI ' +
       'Responses API, then shows the answer with formatted text and highlighted code. It is ' +
       'one of several AI samples I have written for Sunbelt.',
-    tags: ['PL/B', 'JavaScript', 'OpenAI API', 'Speech recognition'],
+    tags: ['PL/B', 'JavaScript', 'OpenAI API'],
     featured: true,
     links: [
       {

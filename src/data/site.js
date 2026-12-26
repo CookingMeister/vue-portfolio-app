@@ -64,11 +64,11 @@ export const about = {
   heading: 'Shawn Meister',
   subheading: 'Full-Stack Developer / Former Executive Chef / Homelab Tinkerer',
   // What I do today, said before the backstory so a skim gets it.
-  lede: 'At Sunbelt Computer Software I modernize long-running websites and build tools in PL/B, a business programming language, down to its runtime in C.',
+  lede: 'At Sunbelt Computer Software I head up AI integration and samples for the PL/B products. I also work on the PL/B runtime in C and modernize long-running websites.',
   paragraphs: [
     'I came to this career sideways. Before writing software I ran kitchens as an executive chef, and the habits came with me: work clean, respect the timing, and never send out something you would not happily eat yourself. That is where the name fullstackchef.dev comes from.',
 
-    'Day to day that means PHP, JavaScript, C, C++, and PL/B. I also handle website design and redesign at Sunbelt.',
+    'Day to day that means PHP, JavaScript, C, C++, and PL/B, a business programming language. I also handle website design and redesign at Sunbelt.',
 
     'Off the clock I run Proxmox VE, TrueNAS CE, OPNsense, and a Talos Linux Kubernetes cluster managed by GitOps. When I am not in a terminal I am outdoors somewhere in the Saint John River valley.'
   ],
@@ -359,6 +359,7 @@ export const skillGroups = [
 export const whoami = [
   { key: 'name', value: site.name },
   { key: 'role', value: site.role },
+  { key: 'leads', value: 'AI integration for PL/B' },
   { key: 'base', value: site.location },
   { key: 'works in', value: 'C, C++, PL/B, PHP, JavaScript' },
   { key: 'runs', value: 'Talos Kubernetes on Proxmox VE' },
@@ -377,6 +378,7 @@ export const career = [
     place: 'Sunbelt Computer Software · Remote',
     kind: 'software',
     accomplishments: [
+      'Head up AI integration and samples for the PL/B products.',
       'Built a regular expression engine from scratch in C for the PL/B language runtime.',
       'Migrated Sunbelt’s forum from PHP 5.4 to PHP 8.'
     ]

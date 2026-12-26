@@ -64,7 +64,7 @@ export const about = {
   heading: 'Shawn Meister',
   subheading: 'Full-Stack Developer / Former Executive Chef / Homelab Tinkerer',
   // What I do today, said before the backstory so a skim gets it.
-  lede: 'At Sunbelt Computer Software I head up AI integration and samples for the PL/B products. I also work on the PL/B runtime in C and modernize long-running websites.',
+  lede: 'I lead AI integration for the PL/B products at Sunbelt Computer Software, building tools and samples that show PL/B developers how to add AI to their applications. I also work on the PL/B runtime in C and modernize long-running websites.',
   paragraphs: [
     'I came to this career sideways. Before writing software I ran kitchens as an executive chef, and the habits came with me: work clean, respect the timing, and never send out something you would not happily eat yourself. That is where the name fullstackchef.dev comes from.',
 
@@ -123,6 +123,31 @@ export const projects = [
     featured: true,
     closedSource: true,
     links: []
+  },
+  {
+    // The chat defaults to gpt-5.1, which OpenAI plans to shut down on 2027-04-01.
+    id: 'plb-ai-document-chat',
+    title: 'PL/B AI Document Chat',
+    description:
+      'A published sample that shows PL/B developers how to add AI to their own applications. ' +
+      'Load PDF, Word, HTML or text files and ask a question. It finds the passages closest in ' +
+      'meaning, sends them to an OpenAI model with the question, and lists the source files ' +
+      'under the answer (RAG). It builds on a smaller sample that turns HTML files into ' +
+      'embeddings.',
+    tags: ['PL/B', 'JavaScript', 'OpenAI API', 'Embeddings', 'RAG', 'IndexedDB'],
+    featured: true,
+    links: [
+      {
+        type: 'github',
+        label: 'Chat source',
+        url: 'https://github.com/KcsDev1982/sunbelt-plb-samples/blob/main/ai/sunbelt_chat_resp.pls'
+      },
+      {
+        type: 'github',
+        label: 'Embedding source',
+        url: 'https://github.com/KcsDev1982/sunbelt-plb-samples/blob/main/ai/embed.pls'
+      }
+    ]
   },
   {
     id: 'legacy-modernization',
@@ -378,7 +403,7 @@ export const career = [
     place: 'Sunbelt Computer Software · Remote',
     kind: 'software',
     accomplishments: [
-      'Head up AI integration and samples for the PL/B products.',
+      'Lead AI integration for the PL/B products, including samples published on GitHub.',
       'Built a regular expression engine from scratch in C for the PL/B language runtime.',
       'Migrated Sunbelt’s forum from PHP 5.4 to PHP 8.'
     ]

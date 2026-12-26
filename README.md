@@ -226,6 +226,13 @@ Cloudflare's Email Address Obfuscation is on by default and rewrites addresses i
 would break hydration on the Contact page. The `email_off` comments in `index.html` opt the site
 out, so keep them.
 
+Visitor statistics come from Cloudflare Web Analytics, which Cloudflare adds to each page itself. The
+Content-Security-Policy allows its script. Leave JavaScript Detections and Bot Fight Mode off: they
+add an inline script that the policy blocks.
+
+A change to `deploy/nginx.conf` is not deployed by GitHub Actions. Run the setup script again, as
+step 1 of [`deploy/SETUP.md`](deploy/SETUP.md) shows. It keeps the existing deploy key.
+
 ### Technologies Used
 
 - Node.js 26 LTS

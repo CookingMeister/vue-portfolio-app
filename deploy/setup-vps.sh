@@ -24,6 +24,9 @@ key=$(getent passwd "$admin" | cut -d: -f6)/github-deploy
 
 # ---- A user that can only write to the site's folder.
 id deploy > /dev/null 2>&1 || adduser --quiet --disabled-password --gecos "" deploy
+# "*" still means no password can work. The default, "!", also marks the account as locked,
+# and sshd then refuses its key when sshd_config has "UsePAM no".
+usermod -p "*" deploy
 install -d -o deploy -g deploy -m 755 "$root"
 chown -R deploy:deploy "$root"
 install -d -o deploy -g deploy -m 700 /home/deploy/.ssh

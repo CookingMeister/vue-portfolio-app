@@ -1,0 +1,2 @@
+# Runs on Linux, where a CRLF line ending breaks the script.
+*.sh text eol=lf

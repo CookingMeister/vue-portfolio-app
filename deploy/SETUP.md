@@ -1,95 +1,71 @@
 # Setting up the VPS
 
 One-time setup for [`deploy.yml`](../.github/workflows/deploy.yml), which copies the built site to
-the server after every merge to `main`. Written for Ubuntu or Debian with nginx installed directly.
-Run the commands on the VPS, as a user with `sudo`.
+the server after every merge to `main`.
 
-## 1. Create the site folder and a deploy user
+It expects Ubuntu with nginx installed directly and a Let's Encrypt certificate from certbot. `vps`
+below is the server's name in your SSH config. Run every command on your own computer, in Git Bash,
+from this repository's folder.
 
-The user has no password, and its key can only write to this one folder.
+## 1. Run the setup script
 
 ```sh
-sudo apt-get install -y rsync
-sudo adduser --disabled-password --gecos "" deploy
-sudo install -d -o deploy -g deploy -m 755 /var/www/fullstackchef
-
-ssh-keygen -q -t ed25519 -N "" -C github-deploy -f ~/github-deploy
-sudo install -d -o deploy -g deploy -m 700 /home/deploy/.ssh
-echo "restrict,command=\"$(command -v rrsync) -wo /var/www/fullstackchef\" $(cat ~/github-deploy.pub)" |
-  sudo tee /home/deploy/.ssh/authorized_keys > /dev/null
-sudo chown deploy:deploy /home/deploy/.ssh/authorized_keys
-sudo chmod 600 /home/deploy/.ssh/authorized_keys
+scp deploy/setup-vps.sh deploy/nginx.conf vps:
+ssh -t vps sudo bash setup-vps.sh
 ```
 
-`command -v rrsync` must print a path. It comes with the `rsync` package.
+[`setup-vps.sh`](setup-vps.sh):
+
+- creates a `deploy` user whose SSH key can only write to `/var/www/fullstackchef`
+- adds an nginx site from [`nginx.conf`](nginx.conf), using the existing certificate
+- switches off the stock `default` site, which stays in `sites-available`
+- puts everything in nginx back if the new config is not valid
+
+It ends by printing the values for the next step.
+
+Then check that the certificate can still renew itself:
+
+```sh
+ssh -t vps sudo certbot renew --dry-run
+```
 
 ## 2. Add the secrets to GitHub
 
-In the repository, open **Settings > Environments**, create `production`, limit its deployment
-branches to `main`, and add these as environment secrets:
+In the repository, open **Settings > Environments** and create `production`. Limit its deployment
+branches to `main`, then add these environment secrets:
 
-| Secret               | Value                                                               |
-| -------------------- | ------------------------------------------------------------------- |
-| `DEPLOY_HOST`        | The VPS's own IP address. Not the domain, which leads to Cloudflare |
-| `DEPLOY_USER`        | `deploy`                                                            |
-| `DEPLOY_SSH_KEY`     | All of `cat ~/github-deploy`, including the BEGIN and END lines     |
-| `DEPLOY_KNOWN_HOSTS` | The line printed by the command below                               |
-| `DEPLOY_PORT`        | Only if SSH is not on port 22                                       |
-
-Put the same IP address in this command. If SSH is not on port 22, write it as `[IP]:PORT`.
+| Secret               | Value                                                                          |
+| -------------------- | ------------------------------------------------------------------------------ |
+| `DEPLOY_HOST`        | Printed by the script. The server's IP, because the domain leads to Cloudflare |
+| `DEPLOY_USER`        | `deploy`                                                                       |
+| `DEPLOY_KNOWN_HOSTS` | Printed by the script. The whole line after the name                           |
+| `DEPLOY_SSH_KEY`     | The private key. The first command below puts it on the clipboard              |
+| `DEPLOY_PORT`        | Only if SSH is not on port 22                                                  |
 
 ```sh
-VPS_IP=203.0.113.10
-echo "$VPS_IP $(cut -d' ' -f1,2 /etc/ssh/ssh_host_ed25519_key.pub)"
+ssh vps cat github-deploy | clip
 ```
 
-Then delete the server's copy of the private key:
+Once it is saved in GitHub, delete the server's copies:
 
 ```sh
-rm ~/github-deploy ~/github-deploy.pub
+ssh vps rm github-deploy setup-vps.sh nginx.conf
 ```
 
-The firewall has to accept SSH from anywhere, because GitHub's addresses change. If `sshd_config`
-has an `AllowUsers` line, add `deploy` to it.
+## 3. Deploy
 
-## 3. Point nginx at the folder
+Merge to `main`, or use **Actions > Test and deploy > Run workflow**.
+
+If the deploy cannot connect, a firewall is probably limiting SSH to certain addresses. GitHub's
+addresses change, so port 22 has to be open to all, both in `ufw` and in any Hetzner Cloud firewall.
+
+## Going back
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/CookingMeister/vue-portfolio-app/main/deploy/nginx.conf |
-  sed -e 's#root /usr/share/nginx/html;#root /var/www/fullstackchef;#' \
-    -e 's#server_name _;#server_name fullstackchef.dev www.fullstackchef.dev;#' |
-  sudo tee /etc/nginx/sites-available/fullstackchef > /dev/null
-sudo ln -sf /etc/nginx/sites-available/fullstackchef /etc/nginx/sites-enabled/
-sudo nginx -t && sudo systemctl reload nginx
+ssh -t vps 'sudo rm /etc/nginx/sites-enabled/fullstackchef &&
+  sudo ln -s /etc/nginx/sites-available/default /etc/nginx/sites-enabled/default &&
+  sudo nginx -t && sudo systemctl reload nginx'
 ```
 
-The site shows an error until the first deploy fills the folder. Start one by merging to `main`, or
-from **Actions > Test and deploy > Run workflow**.
-
-## 4. HTTPS between Cloudflare and the VPS
-
-The config above answers on port 80, which is what Cloudflare's **Flexible** mode uses. **Full
-(strict)** is better, because it encrypts that last hop too. First check that nothing else is using
-port 443:
-
-```sh
-sudo ss -tlnp | grep ':443 ' || echo "port 443 is free"
-```
-
-If another program has it, such as Traefik or a tunnel, add the site there instead of following the
-rest of this step. Otherwise:
-
-1. In Cloudflare, open **SSL/TLS > Origin Server** and create a certificate.
-2. Save it as `/etc/ssl/fullstackchef.pem`, and its key as `/etc/ssl/private/fullstackchef.key`
-   with mode 600.
-3. In `/etc/nginx/sites-available/fullstackchef`, add this below `listen [::]:80;`:
-
-   ```nginx
-   listen 443 ssl;
-   listen [::]:443 ssl;
-   ssl_certificate /etc/ssl/fullstackchef.pem;
-   ssl_certificate_key /etc/ssl/private/fullstackchef.key;
-   ```
-
-4. Run `sudo nginx -t && sudo systemctl reload nginx`, then switch Cloudflare to Full (strict). The
-   mode covers the whole domain, so check any other subdomains that Cloudflare proxies.
+To make a new key, delete `/home/deploy/.ssh/authorized_keys` on the server and start again from
+step 1.

@@ -224,6 +224,21 @@ export const projects = [
     links: [{ type: 'github', url: 'https://github.com/CookingMeister/openai-vue-app' }]
   },
   {
+    id: 'deep-research-js',
+    title: 'Deep Research CLI',
+    description:
+      'A command-line tool that researches a topic on the web and writes a report with linked ' +
+      'sources. Give it a goal and it can find the gaps in its own report, research them, and ' +
+      'stop when little is left to learn. It also takes follow-up questions and shows the ' +
+      'estimated OpenAI cost. Ported to JavaScript from Aaron Francis’s deep-research and ' +
+      'extended.',
+    tags: ['Node', 'OpenAI API', 'Exa', 'AI Agents', 'CLI'],
+    image: '/img/deep-research.webp',
+    alt: 'Dark-themed research report with a table of contents, a summary and linked sources',
+    // No demo: it runs in a terminal on the owner's OpenAI key.
+    links: [{ type: 'github', url: 'https://github.com/CookingMeister/deep-research-js' }]
+  },
+  {
     id: 'music-festival-hub',
     title: 'Music Festival Wear',
     description:

@@ -168,9 +168,15 @@ The build output is static files, so any web server will do. What the server has
 2. Return `dist/404.html` **with a 404 status** for anything that does not match a file.
 3. Cache `/assets/*` hard (the filenames are content-hashed) and HTML not at all.
 
+### GitHub Actions
+
+[`deploy.yml`](.github/workflows/deploy.yml) lints, tests and builds every pull request. On `main`
+it then copies `dist/` to the VPS over SSH, so a merge is a deploy and a failed check stops it.
+[`deploy/SETUP.md`](deploy/SETUP.md) covers the one-time server setup and the secrets it needs.
+
 ### nginx
 
-[`deploy/nginx.conf`](deploy/nginx.conf) does all three. On an Ubuntu host:
+[`deploy/nginx.conf`](deploy/nginx.conf) does all three. To deploy by hand on an Ubuntu host:
 
 ```sh
 npm ci && npm run build
@@ -178,7 +184,7 @@ rsync -a --delete dist/ /var/www/fullstackchef/
 
 sudo cp deploy/nginx.conf /etc/nginx/sites-available/fullstackchef
 sudo ln -sf /etc/nginx/sites-available/fullstackchef /etc/nginx/sites-enabled/
-# point `root` at /var/www/fullstackchef
+# set `root` to /var/www/fullstackchef and `server_name` to the domain
 sudo nginx -t && sudo systemctl reload nginx
 ```
 

@@ -35,15 +35,16 @@ describe('ResumeSection', () => {
     )
   })
 
-  it('shows two accomplishments under the current Sunbelt role', () => {
+  it('leads the current Sunbelt role with AI integration', () => {
     const wrapper = mount(ResumeSection)
     const [currentRole] = wrapper.findAll('.career__entry')
     const accomplishments = currentRole.findAll('.career__accomplishments li')
 
     expect(currentRole.text()).toContain('Sunbelt Computer Software')
-    expect(accomplishments).toHaveLength(2)
-    expect(accomplishments[0].text()).toContain('regular expression engine')
-    expect(accomplishments[1].text()).toContain('PHP 5.4 to PHP 8')
+    expect(accomplishments).toHaveLength(3)
+    expect(accomplishments[0].text()).toContain('AI integration')
+    expect(accomplishments[1].text()).toContain('regular expression engine')
+    expect(accomplishments[2].text()).toContain('PHP 5.4 to PHP 8')
   })
 
   it('announces plain headings, not the decorative shell prompts', () => {

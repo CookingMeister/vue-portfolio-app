@@ -125,18 +125,21 @@ export const projects = [
     links: []
   },
   {
-    // The samples whose headers carry the initials SM. Others in the folder are a colleague's.
-    id: 'plb-ai-samples',
-    title: 'PL/B AI Samples',
+    // Points at the one sample that is current. The older ones may no longer run.
+    id: 'plb-ai-chatbot',
+    title: 'PL/B AI Chatbot',
     description:
-      'Five samples, published by Sunbelt, that show PL/B developers how to add AI to their ' +
-      'own applications. They include voice chat with ChatGPT and Gemini, a tool that turns ' +
-      'help pages into embeddings, and a full chat app that streams its answers, creates ' +
-      'images and answers from your own documents (RAG).',
-    tags: ['PL/B', 'JavaScript', 'OpenAI API', 'Gemini API', 'RAG', 'Speech recognition'],
+      'A published sample that shows PL/B developers how to add AI to their own applications. ' +
+      'Type or speak a question, and the program sends it to ChatGPT through the OpenAI ' +
+      'Responses API, then shows the answer with formatted text and highlighted code. It is ' +
+      'one of several AI samples I have written for Sunbelt.',
+    tags: ['PL/B', 'JavaScript', 'OpenAI API', 'Speech recognition'],
     featured: true,
     links: [
-      { type: 'github', url: 'https://github.com/KcsDev1982/sunbelt-plb-samples/tree/main/ai' }
+      {
+        type: 'github',
+        url: 'https://github.com/KcsDev1982/sunbelt-plb-samples/blob/main/ai/chatbot_v2.pls'
+      }
     ]
   },
   {
@@ -393,7 +396,7 @@ export const career = [
     place: 'Sunbelt Computer Software · Remote',
     kind: 'software',
     accomplishments: [
-      'Lead AI integration for the PL/B products, with five samples published on GitHub.',
+      'Lead AI integration for the PL/B products, including samples published on GitHub.',
       'Built a regular expression engine from scratch in C for the PL/B language runtime.',
       'Migrated Sunbelt’s forum from PHP 5.4 to PHP 8.'
     ]

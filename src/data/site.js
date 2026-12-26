@@ -125,20 +125,27 @@ export const projects = [
     links: []
   },
   {
-    // Points at the one sample that is current. The older ones may no longer run.
-    id: 'plb-ai-chatbot',
-    title: 'PL/B AI Chatbot',
+    // The chat defaults to gpt-5.1, which OpenAI plans to shut down on 2027-04-01.
+    id: 'plb-ai-document-chat',
+    title: 'PL/B AI Document Chat',
     description:
       'A published sample that shows PL/B developers how to add AI to their own applications. ' +
-      'Type a question, and the program sends it to ChatGPT through the OpenAI ' +
-      'Responses API, then shows the answer with formatted text and highlighted code. It is ' +
-      'one of several AI samples I have written for Sunbelt.',
-    tags: ['PL/B', 'JavaScript', 'OpenAI API'],
+      'Load PDF, Word, HTML or text files and ask a question. It finds the passages closest in ' +
+      'meaning, sends them to an OpenAI model with the question, and lists the source files ' +
+      'under the answer (RAG). It builds on a smaller sample that turns HTML files into ' +
+      'embeddings.',
+    tags: ['PL/B', 'JavaScript', 'OpenAI API', 'Embeddings', 'RAG', 'IndexedDB'],
     featured: true,
     links: [
       {
         type: 'github',
-        url: 'https://github.com/KcsDev1982/sunbelt-plb-samples/blob/main/ai/chatbot_v2.pls'
+        label: 'Chat source',
+        url: 'https://github.com/KcsDev1982/sunbelt-plb-samples/blob/main/ai/sunbelt_chat_resp.pls'
+      },
+      {
+        type: 'github',
+        label: 'Embedding source',
+        url: 'https://github.com/KcsDev1982/sunbelt-plb-samples/blob/main/ai/embed.pls'
       }
     ]
   },
